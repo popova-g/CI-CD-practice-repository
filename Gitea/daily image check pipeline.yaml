@@ -1,0 +1,31 @@
+name: Daily Container Check
+
+on:
+  schedule:
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+
+env:
+  DOCKER_REGISTRY_URL: 192.168.56.12:5000
+
+jobs:
+  image-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Login to private registry
+        run: echo "Add docker login here if required"
+
+      - name: Pull all microservice images
+        run: |
+          IMAGES=(
+            task-manager-api
+            task-manager-archiver
+            task-manager-frontend
+            task-manager-monitor
+          )
+
+          for IMAGE in "${IMAGES[@]}"; do
+            echo "Pulling $IMAGE..."
+            docker pull $DOCKER_REGISTRY_URL/$IMAGE:latest
+          done

@@ -1,0 +1,14 @@
+name: Python Counter Image Build
+run-name: ${{ gitea.actor }} is building the apps
+on: [push]
+
+jobs:
+  build-python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build Python Image
+        run: |
+          docker build -t python-counter:${{ gitea.sha }} .
